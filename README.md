@@ -1,57 +1,37 @@
-# ЛР3 — спектральная обработка сигналов в MATLAB и Simulink
+# Лаборатория проектов
 
-Репозиторий с материалами для лабораторной работы №3 по дисциплине «Обработка сигналов в Matlab».
+В ветке `main` находится лабораторная работа по обработке сигналов. Каждый проект из таблицы открывается в своей ветке с исходным кодом и инструкциями.
 
-## Содержание
+## Каталог
 
-- `LR3_variant2_master_updated.m` — основной MATLAB-скрипт для варианта 2.
-- `docs/answers_control_questions.md` — ответы на контрольные вопросы.
-- `docs/work_instruction.md` — инструкция по выполнению работы.
-- `docs/report_structure.md` — структура отчёта и список нужных рисунков.
+| Проект | Что внутри | Обсуждение |
+| --- | --- | --- |
+| [Спектральный анализ](LR3_variant2_master_updated.m) | MATLAB · выделение основной гармоники и подготовка данных для Simulink | `main` |
+| [Telegram-помощник](https://github.com/nikita8334750/project-lab/tree/codex/develop-smart-personal-assistant-bot) | Диалог по правилам, напоминания и обработка текста | [#1](https://github.com/nikita8334750/project-lab/pull/1) |
+| [Конвертер валют](https://github.com/nikita8334750/project-lab/tree/codex/build-telegram-currency-converter-bot) | Курсы из нескольких источников и уведомления об изменениях | [#2](https://github.com/nikita8334750/project-lab/pull/2) |
+| [Умное освещение](https://github.com/nikita8334750/project-lab/tree/codex/create-firmware-for-smart-led-lighting) | Прошивка для ESP32 и ленты WS2812B, сцены и автоматизация | [#5](https://github.com/nikita8334750/project-lab/pull/5) |
+| [Пассажирские перевозки](https://github.com/nikita8334750/project-lab/tree/codex/develop-passenger-transport-logistics-program) | Планирование рейсов и расписаний | [#3](https://github.com/nikita8334750/project-lab/pull/3) |
+| [Спидометр W212](https://github.com/nikita8334750/project-lab/tree/codex/develop-speedometer-program-for-w212) | Расчёт скорости по оборотам колёс на тестовой телеметрии | [#4](https://github.com/nikita8334750/project-lab/pull/4) |
+| [car-ts-audio-fix](https://github.com/nikita8334750/project-lab/tree/codex/create-car-ts-audio-fix-project-structure) | Подготовка видео для автомагнитол при помощи FFmpeg | [#6](https://github.com/nikita8334750/project-lab/pull/6) |
+| [Архиватор](https://github.com/nikita8334750/project-lab/tree/codex/implement-file-super-compression) | Упаковка файлов и каталогов с выбором алгоритма сжатия | [#8](https://github.com/nikita8334750/project-lab/pull/8) |
 
-## Исходный файл данных
+### Другие версии
 
-Для официального запуска нужен файл варианта:
+- **Конвертер валют** · [альтернативная сборка](https://github.com/nikita8334750/project-lab/tree/codex/build-telegram-currency-co), [аналитика и API](https://github.com/nikita8334750/project-lab/tree/%D1%80%D0%B5%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F-%D0%BA%D0%BE%D0%B4%D0%B0-%D1%80%D0%B5%D0%BF%D0%BE%D0%B7%D0%B8%D1%82%D0%BE%D1%80%D0%B8%D1%8F-c9db2) ([#9](https://github.com/nikita8334750/project-lab/pull/9)), [документация модулей](https://github.com/nikita8334750/project-lab/tree/repository-code-reconstruction-c32c1) ([#11](https://github.com/nikita8334750/project-lab/pull/11)).
+- **Пассажирские перевозки** · [версия с доработанной обработкой ошибок](https://github.com/nikita8334750/project-lab/tree/codex/develop-passenger-transport-logistics-program-k1n1oi) ([#7](https://github.com/nikita8334750/project-lab/pull/7)).
 
-```text
-V_02.mat
-```
+Для скачивания отдельного проекта откройте его по ссылке в таблице и выберите **Code → Download ZIP**. Архив с главной страницы содержит только ветку `main`.
 
-Внутри файла должны быть переменные:
+## Лабораторная работа № 3 · вариант 2
 
-```text
-Fs — частота дискретизации
-s  — массив отсчётов сигнала
-t  — массив времени
-```
+Скрипт строит односторонний амплитудный спектр сигнала, определяет наиболее сильную ненулевую частоту и восстанавливает соответствующую гармонику через `ifft`.
 
-Файл `V_02.mat` лучше не хранить в публичном репозитории, если преподаватель выдавал его как учебный материал. Положите его рядом со скриптом локально.
-
-## Запуск
-
-Откройте MATLAB в папке проекта и выполните:
+1. Скачайте [скрипт MATLAB](LR3_variant2_master_updated.m) и откройте его папку в MATLAB.
+2. Положите рядом полученный у преподавателя файл `V_02.mat`. В нём нужны частота дискретизации `Fs`, отсчёты сигнала `s` и вектор времени `t` той же длины. Если файла в папке нет, скрипт предложит выбрать его вручную.
+3. Выполните команду в MATLAB.
 
 ```matlab
 LR3_variant2_master_updated
 ```
 
-После запуска появится папка:
-
-```text
-LR3_variant2_output
-```
-
-В ней будут графики, численные результаты и данные для отчёта.
-
-## Логика работы
-
-1. Загрузка исходных данных из `.mat`-файла.
-2. Построение исходного сигнала во временной области.
-3. Вычисление спектра с помощью `fft`.
-4. Построение амплитудного спектра.
-5. Поиск максимальной спектральной составляющей.
-6. Пороговая обработка спектра.
-7. Восстановление гармоники через `ifft`.
-8. Подготовка данных для SPTool и Simulink.
-
-Для файла `V_02.mat` основной пик спектра получается около 20 Гц.
+В каталоге `LR3_variant2_output` появятся шесть графиков в папке `figures`, численные результаты в `LR3_variant2_report_values.txt` и данные для Simulink в `LR3_variant2_results.mat`.
