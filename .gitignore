@@ -1,0 +1,5 @@
+.DS_Store
+Thumbs.db
+*.asv
+*.mat
+LR3_variant2_output/
