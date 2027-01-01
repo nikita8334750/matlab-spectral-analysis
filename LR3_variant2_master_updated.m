@@ -12,7 +12,7 @@ if ~exist('Fs','var')||~exist('s','var')||~exist('t','var'), error('Need Fs, s, 
 s=s(:); t=t(:); N=numel(s); if numel(t)~=N, error('s and t lengths differ'); end
 outDir='LR3_variant2_output'; figDir=fullfile(outDir,'figures');
 if ~exist(outDir,'dir'), mkdir(outDir); end; if ~exist(figDir,'dir'), mkdir(figDir); end
-S=fft(s); A2=abs(S)/N; Nh=floor(N/2)+1; A1=A2(1:Nh); if N>2, A1(2:end-1)=2*A1(2:end-1); end
+S=fft(s); A2=abs(S)/N; Nh=floor(N/2)+1; A1=A2(1:Nh); lastPair=floor((N+1)/2); A1(2:lastPair)=2*A1(2:lastPair);
 f=(0:Nh-1)'*Fs/N; As=A1; As(1)=0; [Amax,k]=max(As); f0=f(k); thr=0.5*Amax;
 figure; plot(t,s); grid on; xlabel('t, s'); ylabel('s(t)'); title('Source signal'); saveas(gcf,fullfile(figDir,'01_ishodny_signal.png'));
 figure; plot(f,A1); grid on; xlabel('f, Hz'); ylabel('|S(f)|'); title('Amplitude spectrum'); xlim([0 Fs/2]); saveas(gcf,fullfile(figDir,'02_amplitudny_spektr.png'));

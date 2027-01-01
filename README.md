@@ -6,6 +6,17 @@
 
 [Исходный код](LR3_variant2_master_updated.m) · [Скачать ZIP](https://github.com/nikita8334750/matlab-spectral-analysis/archive/refs/heads/main.zip) · [Каталог проектов](https://github.com/nikita8334750/project-lab)
 
+[![CI](https://github.com/nikita8334750/matlab-spectral-analysis/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/nikita8334750/matlab-spectral-analysis/actions/workflows/ci.yml) · [MIT](LICENSE) · [Релизы](https://github.com/nikita8334750/matlab-spectral-analysis/releases)
+
+## Как это работает
+
+```mermaid
+flowchart LR
+    A["Сигнал"] --> B["FFT"] --> C["выбор пика"] --> D["IFFT"]
+```
+
+Выполните `test_spectrum` в MATLAB. Тест генерирует два сигнала с 127 и 128 отсчётами. В обоих случаях ожидается гармоника 63 Гц с амплитудой 2.
+
 ## Лабораторная работа № 3 · вариант 2
 
 Скрипт строит односторонний амплитудный спектр сигнала, определяет наиболее сильную ненулевую частоту и восстанавливает соответствующую гармонику через `ifft`.
